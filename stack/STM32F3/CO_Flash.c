@@ -47,8 +47,9 @@
 //============================================================================
 //                                INCLUDES
 //============================================================================
-#include "CANopen.h"
-#include "stm32f30x.h"
+#include "peripherals/stm32f4xx_flash.h"
+#include "../../CANopen.h"
+#include "../CO_SDO.h"
 
 //============================================================================
 //                                DEFINES
@@ -128,7 +129,7 @@ static CO_SDO_abortCode_t storeParameters(uint32_t FlashAddress, uint8_t Paramet
 
     addressFinal = FlashAddress + bytes_to_write;
     /* Clear pending flakgs (if any) */  
-    FLASH_ClearFlag(FLASH_FLAG_EOP | FLASH_FLAG_PGERR | FLASH_FLAG_WRPERR); 
+    __HAL_FLASH_ClearFlag(FLASH_FLAG_EOP | FLASH_FLAG_PGSERR | FLASH_FLAG_WRPERR);
 
     /* Erase page */
     FLASH_ErasePage(FlashAddress);

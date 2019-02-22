@@ -47,10 +47,16 @@
  */
 
 /* Includes ------------------------------------------------------------------*/
-#include "stm32f30x.h"
+#include "stm32f4xx.h"
+#include "peripherals/stm32f4xx_can.h"
+#include "peripherals/stm32f4xx_gpio.h"
+
 #include "CO_driver.h"
-#include "CO_Emergency.h"
+#include "../CO_Emergency.h"
 #include <string.h>
+
+#include "peripherals/misc.h"
+#include "peripherals/stm32f4xx_rcc.h"
 
 /* Private macro -------------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
@@ -487,7 +493,7 @@ static uint8_t CO_CANsendToModule(CO_CANmodule_t *CANmodule, CO_CANtx_t *buffer)
 /******************************************************************************/
 static void CO_CANClkSetting (void)
 {
-    RCC_AHBPeriphClockCmd(RCC_AHBPeriph_GPIOB, ENABLE);
+    RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOB, ENABLE);
     RCC_APB1PeriphClockCmd(RCC_APB1Periph_CAN1, ENABLE);
 }
 
@@ -498,13 +504,13 @@ static void CO_CANconfigGPIO (void)
 
 	GPIO_InitStruct.GPIO_Pin = GPIO_Pin_CAN_RX | GPIO_Pin_CAN_TX;
 	GPIO_InitStruct.GPIO_Mode = GPIO_Mode_AF;
-	GPIO_InitStruct.GPIO_Speed = GPIO_Speed_Level_1;
+	GPIO_InitStruct.GPIO_Speed = GPIO_Speed_25MHz;
 	GPIO_InitStruct.GPIO_OType = GPIO_OType_PP;
 	GPIO_InitStruct.GPIO_PuPd = GPIO_PuPd_NOPULL;
 	
 	GPIO_Init(GPIO_CAN, &GPIO_InitStruct);
     
     /* Map to correct alternative function (9 == CAN) */
-	GPIO_PinAFConfig(GPIO_CAN, GPIO_PinSource_CAN_RX, GPIO_AF_9);
-	GPIO_PinAFConfig(GPIO_CAN, GPIO_PinSource_CAN_TX, GPIO_AF_9);
+	GPIO_PinAFConfig(GPIO_CAN, GPIO_PinSource_CAN_RX, GPIO_Mode_AF);
+	GPIO_PinAFConfig(GPIO_CAN, GPIO_PinSource_CAN_TX, GPIO_Mode_AF);
 }

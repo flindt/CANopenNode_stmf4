@@ -58,7 +58,7 @@
 #include <stdbool.h>
 #include <stddef.h>         /* for 'NULL' */
 #include <stdint.h>         /* for 'int8_t' to 'uint64_t' */
-#include "stm32f30x.h"
+#include "stm32f4xx.h"
 
 #define bool_t bool
 #define CO_LITTLE_ENDIAN
@@ -82,8 +82,7 @@
 
 #define CLOCK_CAN                   RCC_APB1Periph_CAN1
 
-#define CAN_REMAP_1                 /* Select CAN1 remap 1 */
-#ifdef CAN1_NO_REMAP                /* CAN1 not remapped */
+
 #define CLOCK_GPIO_CAN              RCC_APB2Periph_GPIOA
 #define GPIO_Remapping_CAN          (0)
 #define GPIO_CAN                    GPIOA
@@ -92,7 +91,6 @@
 #define GPIO_PinSource_CAN_RX       GPIO_PinSource11
 #define GPIO_PinSource_CAN_TX       GPIO_PinSource12
 #define GPIO_CAN_Remap_State        DISABLE
-#endif
 #ifdef CAN_REMAP_1                  /* CAN1 remap 1 */
 #define CLOCK_GPIO_CAN              RCC_AHBPeriph_GPIOB
 #define GPIO_Remapping_CAN          GPIO_Remap1_CAN1
